@@ -1,0 +1,29 @@
+services:
+    cobalt:
+        image: ghcr.io/imputnet/cobalt:11
+        container_name: cobalt
+        restart: unless-stopped
+        init: true
+        read_only: true
+
+        ports:
+            - 9000:9000
+
+        environment:
+            API_URL: "http://localhost:9000/"
+
+    cobalt-ui:
+        image: ghcr.io/imputnet/cobalt-web:latest
+        container_name: cobalt-ui
+        restart: unless-stopped
+        ports:
+            - 3000:3000
+
+        environment:
+            COBALT_API_URL: "http://cobalt:9000/"
+
+    yt-session-generator:
+        image: ghcr.io/imputnet/yt-session-generator:webserver
+        container_name: yt-session-generator
+        restart: unless-stopped
+        init: true
